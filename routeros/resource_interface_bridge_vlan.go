@@ -87,6 +87,11 @@ func ResourceInterfaceBridgeVlan() *schema.Resource {
 			Description: "The list of VLAN IDs for certain port configuration. This setting accepts VLAN ID range " +
 				"as well as comma separated values. E.g. `vlan-ids=[\"100-115\",\"120\",\"122\",\"128-130\"]`.",
 		},
+		"managed": {
+				Type:     schema.TypeBool,
+				Optional: true,
+				DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 	}
 
 	return &schema.Resource{

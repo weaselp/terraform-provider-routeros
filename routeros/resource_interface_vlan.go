@@ -41,6 +41,11 @@ func ResourceInterfaceVlan() *schema.Resource {
 			Type:     schema.TypeBool,
 			Optional: true,
 		},
+		"l3_hw_offloading": {
+				Type:     schema.TypeBool,
+				Optional: true,
+				DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 		KeyVlanId: PropVlanIdRw("Virtual LAN identifier or tag that is used to distinguish VLANs. Must be equal for all computers that belong to the same VLAN.", false),
 	}
 

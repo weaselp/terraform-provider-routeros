@@ -28,6 +28,15 @@ func ResourceInterfaceWireguardPeer() *schema.Resource {
 				"wg interface is set on that device.",
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
+		"client_allowed_address": {
+			Type:     schema.TypeList,
+			Optional: true,
+			Description: "Allowed client addresses (fromt 7.21)",
+			Elem: &schema.Schema{
+				Type: schema.TypeString,
+				// ValidateFunc: ValidationIpAddress,
+			},
+		},
 		"client_dns": {
 			Type:             schema.TypeString,
 			Optional:         true,

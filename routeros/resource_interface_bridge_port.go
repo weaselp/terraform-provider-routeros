@@ -435,6 +435,26 @@ func ResourceInterfaceBridgePort() *schema.Resource {
 			Description:      "When enabled, bridge floods unknown unicast traffic to all bridge egress ports.",
 			DiffSuppressFunc: AlwaysPresentNotUserProvided,
 		},
+		"trusted_dhcpv6": {
+			Type:     schema.TypeBool,
+			Optional: true,
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
+		"managed": {
+			Type:     schema.TypeBool,
+			Optional: true,
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
+		"trusted_ra": {
+			Type:     schema.TypeBool,
+			Optional: true,
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
+		"actual_path_cost": {
+			Type:     schema.TypeInt,
+			Optional: true,
+			DiffSuppressFunc: AlwaysPresentNotUserProvided,
+		},
 	}
 
 	return &schema.Resource{
